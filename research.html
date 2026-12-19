@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Research archive</title>
+<style>body{margin:0;font:15px/1.6 system-ui;background:#f7f8fb;color:#111a3a}header{background:#0a1a4d;color:#fff;padding:12px 16px}main{max-width:720px;margin:auto;padding:12px}.c{background:#fff;border:1px solid #e6e9f2;border-radius:12px;padding:14px;margin:10px 0}input,textarea,button{box-sizing:border-box;width:100%;font:inherit;padding:10px;margin:4px 0;border:1px solid #ccd;border-radius:8px}button{background:#0a1a4d;color:#fff;border:0}small{color:#667}</style>
+<header>📚 Research archive</header><main id="m">Loading…</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const sb=supabase.createClient("https://emqaheyrvfcmjenzhcyk.supabase.co","sb_publishable_EMD4UMaN2Nbx_-ZSh_x0ag_WU86yqq9"),$=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"]/g,c=>"&#"+c.charCodeAt()+";"),v=i=>$(i).value.trim();
+const must=q=>q.then(r=>{if(r.error)throw r.error;return r.data});let R=[],Q=[],uid,role,prof;
+async function go(){const{data:{session}}=await sb.auth.getSession();if(!session)return $("m").innerHTML='<div class="c">Log in on the <a href="/#portal">website portal</a> or the <a href="app.html">student page</a> first.</div>';uid=session.user.id;
+role=(await must(sb.from("officers").select("role").eq("user_id",uid)))[0]?.role;prof=(await must(sb.from("profiles").select("id").eq("id",uid)))[0];
+R=await must(sb.from("research").select("*").order("id",{ascending:false}));Q=await must(sb.from("research_requests").select("*"));
+$("m").innerHTML=`<input id="q" placeholder="🔍 Search any topic"><div id="l"></div>${prof?`<div class="c"><h3>⬆️ Archive my final-year research</h3><input id="t" placeholder="Title"><input id="a" placeholder="Author"><input id="s" placeholder="School"><input id="y" type="number" placeholder="Year"><input id="k" placeholder="Keywords, separated by commas"><textarea id="ab" rows="4" placeholder="Abstract"></textarea><label>PDF, up to 10 MB<input id="f" type="file" accept="application/pdf"></label><button data-a="up">Upload</button></div>`:""}<div id="rq"></div>`;
+$("q").oninput=list;list();queue()}
+const mine=r=>Q.find(x=>x.research_id==r.id&&x.user_id==uid);
+function list(){const q=v("q").toLowerCase();$("l").innerHTML=R.filter(r=>(r.title+r.keywords+r.abstract+r.author).toLowerCase().includes(q)).map(r=>{const m=mine(r),own=r.user_id==uid;return`<div class="c"><b>${esc(r.title)}</b><br><small>${esc(r.author)} · ${esc(r.school)} · ${r.year||""}</small><p>${esc(r.abstract).slice(0,240)}</p>${own||role=="thog"||m?.status=="approved"?`<button data-a="dl" data-p="${esc(r.file_path)}">⬇️ Download</button>`:m?`<small>Request: <b>${m.status}</b></small>`:prof?`<input data-c="${r.id}" placeholder="Your approved dues code (NAH-…)"><button data-a="rq" data-i="${r.id}">🔐 Request access</button>`:""}${own||role=="thog"?`<button data-a="rm" data-i="${r.id}">Delete</button>`:""}</div>`}).join("")||"<p>No research found.</p>"}
+async function queue(){if(!["thog","deputy_president"].includes(role))return;const P=Q.filter(x=>x.status=="pending");$("rq").innerHTML=`<h3>Access requests (${P.length})</h3>`+P.map(x=>`<div class="c">${esc(R.find(r=>r.id==x.research_id)?.title)}<br><small>Code ${esc(x.code)}</small><button data-a="ok" data-i="${x.id}">Approve</button><button data-a="no" data-i="${x.id}">Reject</button></div>`).join("")}
+document.addEventListener("click",async e=>{const t=e.target,a=t.dataset.a;if(!a)return;t.disabled=true;try{
+if(a=="up"){const f=$("f").files[0];if(!v("t")||!v("a")||!f)throw Error("Add the title, author and a PDF");if(f.size>10485760)throw Error("The PDF is larger than 10 MB");const path=uid+"/"+crypto.randomUUID()+".pdf";await must(sb.storage.from("research").upload(path,f,{contentType:"application/pdf"}));await must(sb.from("research").insert({user_id:uid,title:v("t"),author:v("a"),school:v("s"),year:+v("y")||null,keywords:v("k"),abstract:$("ab").value,file_path:path}));alert("Archived")}
+if(a=="rq"){await must(sb.rpc("request_research",{p_research:t.dataset.i,p_code:document.querySelector(`[data-c="${t.dataset.i}"]`).value}));alert("Request sent")}
+if(a=="dl"){const u=await must(sb.storage.from("research").createSignedUrl(t.dataset.p,120));open(u.signedUrl,"_blank");t.disabled=false;return}
+if(a=="rm"&&confirm("Delete this research?"))await must(sb.from("research").delete().eq("id",t.dataset.i));
+if(a=="ok"||a=="no")await must(sb.from("research_requests").update({status:a=="ok"?"approved":"rejected"}).eq("id",t.dataset.i));
+await go()}catch(x){alert(x.message);t.disabled=false}});
+go();
+</script>
