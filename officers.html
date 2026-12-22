@@ -7,15 +7,15 @@ const URL_="https://emqaheyrvfcmjenzhcyk.supabase.co",KEY="sb_publishable_EMD4UM
 let recovering=location.hash.includes("type=recovery");
 const sb=supabase.createClient(URL_,KEY),$=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"]/g,c=>"&#"+c.charCodeAt()+";");
 const must=q=>q.then(r=>{if(r.error)throw r.error;return r.data});
-const ROLES=["student","chapter_executive","zonal_chairman","pro","fin_sec","isec_chair","isec_sec","gen_sec","president","alumni","executive","deputy_president","zonal_chairman","zonal_gensec","zonal_prs"];
-const opts=s=>ROLES.map(r=>`<option ${r==s?"selected":""}>${r}</option>`).join("");
+const ROLES=["student","chapter_executive","zonal_chairman","pro","fin_sec","isec_chair","isec_sec","gen_sec","president","alumni","executive","deputy_president","zonal_chairman","zonal_gensec","zonal_prs","social_director"];
+const LBL={gen_sec:"secretary_general",social_director:"social_director"},opts=s=>ROLES.map(r=>`<option value="${r}" ${r==s?"selected":""}>${(LBL[r]||r).replace(/_/g," ")}</option>`).join("");
 let users=[];
 function list(){const q=$("q").value.toLowerCase();$("us").innerHTML=users.filter(u=>(u.full_name+u.email+u.username).toLowerCase().includes(q)).slice(0,50).map(u=>`<div class="c"><b>${esc(u.full_name)}</b> @${esc(u.username)}<br>${esc(u.email)}<br>${esc(u.school)} · ${esc(u.level)}${u.role=="thog"?"<br><b>THOG: protected account</b>":`<select id="r${u.id}" aria-label="Role">${opts(u.role)}</select><button data-u="${u.id}">Save role</button>`}</div>`).join("")}
 async function start(){const m=$("m");
 if(recovering){m.innerHTML='<div class="c"><h2>Set a new password</h2><input id="np" type="password" placeholder="8 or more characters"><button id="sp">Save</button></div>';return}
 const{data:{session}}=await sb.auth.getSession();
 const o=session?await must(sb.from("officers").select("role").eq("user_id",session.user.id)):[];
-if(!["thog","president","gen_sec"].includes(o[0]?.role)){m.innerHTML='<div class="c"><h2>Forgot password or username?</h2><input id="fe" type="email" placeholder="Your email"><button id="fu">Show my username</button><button id="fp">Email me a password link</button><p id="fm"></p></div><p>Managing officers needs a President, Gen Sec or THOG login.</p>';return}
+if(!["thog","president","gen_sec"].includes(o[0]?.role)){m.innerHTML='<div class="c"><h2>Forgot password or username?</h2><input id="fe" type="email" placeholder="Your email"><button id="fu">Show my username</button><button id="fp">Email me a password link</button><p id="fm"></p></div><p>Managing officers needs a President, Secretary General or THOG login.</p>';return}
 m.innerHTML=`<div class="c"><h2>Create officer account</h2><input id="cn" placeholder="Full name"><input id="ce" type="email" placeholder="Email"><input id="cu" placeholder="Username"><input id="cp" placeholder="Temporary password, 8 or more"><input id="cs" placeholder="School"><select id="cz" aria-label="Zone"><option value="">Zone (for zonal roles)</option><option>Zone A</option><option>Zone B</option><option>Zone C</option><option>Zone D</option><option>Zone E</option><option>Zone F</option></select><select id="cr" aria-label="Role">${opts("pro")}</select><button id="cb">Create account</button><p id="cm" style="white-space:pre-wrap"></p></div><h2>Manage officers</h2><button id="fix">Fix missing profiles</button><input id="q" placeholder="Search name, email or username"><div id="us"></div>`;
 users=await must(sb.rpc("list_users"));$("q").oninput=list;list()}
 document.addEventListener("click",async e=>{const t=e.target;if(t.tagName!="BUTTON")return;t.disabled=true;try{
