@@ -23,4 +23,6 @@ if(a=="rmc"&&confirm("Delete this category and its votes?"))await must(sb.from("
 if(a=="vote"){if(!confirm("Confirm your vote? You can vote once in this category."))return t.disabled=false;await must(sb.rpc("cast_award_vote",{p_category:d.c,p_nominee:d.n}))}
 await go()}catch(x){alert(x.message);t.disabled=false}});
 go();
+
+try{const dv=localStorage.dv||(localStorage.dv=(self.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)));sb.rpc("log_view",{p_path:location.pathname,p_device:dv}).then(()=>{},()=>{})}catch(e){}
 </script>
