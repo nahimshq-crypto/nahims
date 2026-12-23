@@ -1,1 +1,1 @@
-self.addEventListener("fetch",e=>{const r=e.request;if(r.method!="GET"||new URL(r.url).origin!=location.origin)return;e.respondWith(fetch(r).then(s=>{const c=s.clone();caches.open("n2").then(k=>k.put(r,c));return s}).catch(()=>caches.match(r)))});
+self.addEventListener("fetch",e=>{const r=e.request;if(r.method!="GET"||new URL(r.url).origin!=location.origin)return;e.respondWith(fetch(r).then(s=>{const c=s.clone();caches.open("n3").then(k=>k.put(r,c));return s}).catch(()=>caches.match(r)))});

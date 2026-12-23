@@ -28,4 +28,6 @@ if(x=="del"&&confirm("Delete this product?")){await must(sb.from("listings").del
 if(x=="add"){const{data:{session}}=await sb.auth.getSession(),d={seller_id:session.user.id,title:$("t").value.trim(),price:+$("pr").value,unit:$("u").value.trim()||"per piece",category:$("ct").value,description:$("d").value,address:$("ad").value.trim()};if(!d.title||!(d.price>=0)||$("pr").value==="")throw Error("Add a name and a price");if($("im").files[0])d.image=await shrink($("im").files[0]);await must(sb.from("listings").insert(d));await load();shop();alert("Published")}}catch(x){alert(x.message)}});
 
 load();
+
+try{const dv=localStorage.dv||(localStorage.dv=(self.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)));sb.rpc("log_view",{p_path:location.pathname,p_device:dv}).then(()=>{},()=>{})}catch(e){}
 </script>
