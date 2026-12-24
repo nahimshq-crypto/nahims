@@ -1,7 +1,7 @@
 const U="https://emqaheyrvfcmjenzhcyk.supabase.co",K="sb_publishable_EMD4UMaN2Nbx_-ZSh_x0ag_WU86yqq9";
 const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 module.exports=async(req,res)=>{const id=String(req.query.id||"").replace(/\D/g,"");if(!id){res.statusCode=302;res.setHeader("Location","/news.html");return res.end()}
-let p;try{const r=await fetch(`${U}/rest/v1/posts?id=eq.${id}&status=eq.published&select=title,body,image`,{headers:{apikey:K}});p=(await r.json())[0]}catch(e){}
+let p;try{const ac=new AbortController();setTimeout(()=>ac.abort(),4000);const r=await fetch(`${U}/rest/v1/posts?id=eq.${id}&status=eq.published&select=title,body,image`,{headers:{apikey:K},signal:ac.signal});p=(await r.json())[0]}catch(e){}
 if(!p){res.statusCode=302;res.setHeader("Location","/news.html");return res.end()}
 if(req.query.img){const m=(p.image||"").match(/^data:image\/jpeg;base64,(.+)$/);if(!m){res.statusCode=302;res.setHeader("Location","/icon.png");return res.end()}res.setHeader("Content-Type","image/jpeg");res.setHeader("Cache-Control","public, s-maxage=3600");return res.end(Buffer.from(m[1],"base64"))}
 const desc=esc((p.body||"").replace(/\s+/g," ").slice(0,160)),url=`https://nahims.ng/news/${id}`,img=p.image?`https://nahims.ng/api/news?id=${id}&img=1`:"https://nahims.ng/icon.png";
