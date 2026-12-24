@@ -33,7 +33,7 @@ const taken=await must(sb.rpc("signup_check",{p_username:user,p_matric:""}));if(
 const other=supabase.createClient(URL_,KEY,{auth:{persistSession:false,autoRefreshToken:false,storageKey:"new-officer"}});
 const d=await must(other.auth.signUp({email:em,password:pw,options:{data:{full_name:n,username:user,school:sc}}}));
 if(!d.user||d.user.identities?.length===0)throw Error("That email already has an account. Find it below and change its role.");
-const z=$("cz").value.trim();await must(z||r.startsWith("zonal_")?sb.rpc("set_zone_role",{p_user:d.user.id,p_role:r,p_zone:z}):sb.rpc("set_officer_role",{p_user:d.user.id,p_role:r}));users=await must(sb.rpc("list_users"));list();
+await sb.rpc("confirm_user",{p_user:d.user.id});const z=$("cz").value.trim();await must(z||r.startsWith("zonal_")?sb.rpc("set_zone_role",{p_user:d.user.id,p_role:r,p_zone:z}):sb.rpc("set_officer_role",{p_user:d.user.id,p_role:r}));users=await must(sb.rpc("list_users"));list();
 $("cm").textContent=`Account created. Copy these:\nWebsite: ${location.origin}/#portal\nUsername: ${user}\nEmail: ${em}\nPassword: ${pw}\nRole: ${r}`}
 }catch(x){alert(x.message)}t.disabled=false});
 sb.auth.onAuthStateChange(ev=>{if(ev=="PASSWORD_RECOVERY"){recovering=true;setTimeout(start)}});
