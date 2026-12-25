@@ -1,0 +1,4 @@
+const U="https://emqaheyrvfcmjenzhcyk.supabase.co",K="sb_publishable_EMD4UMaN2Nbx_-ZSh_x0ag_WU86yqq9";
+module.exports=async(req,res)=>{let posts=[];try{const r=await fetch(U+"/rest/v1/posts?status=eq.published&select=id,created_at&order=id.desc&limit=500",{headers:{apikey:K}});posts=await r.json()}catch(e){}
+const pages=["","news.html","market.html","awards.html","register.html","app.html","privacy.html"].map(p=>`<url><loc>https://nahims.ng/${p}</loc></url>`),news=(Array.isArray(posts)?posts:[]).map(p=>`<url><loc>https://nahims.ng/news/${p.id}</loc><lastmod>${new Date(p.created_at).toISOString().slice(0,10)}</lastmod></url>`);
+res.setHeader("Content-Type","application/xml");res.setHeader("Cache-Control","public, s-maxage=3600");res.end('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+pages.concat(news).join("")+"</urlset>")};

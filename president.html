@@ -1,4 +1,4 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Welcome Address | NAHIMS</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Welcome Address | NAHIMS</title><meta name="description" content="The welcome address of the National President of NAHIMS."><meta name="robots" content="index,follow"><meta name="theme-color" content="#0a1a4d"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="canonical" href="https://nahims.ng/president.html"><style>.sr{position:absolute;left:-9999px}:focus-visible{outline:3px solid #c9a227;outline-offset:2px}</style></head><body><h1 class="sr">Welcome Address</h1>
 <style>body{margin:0;font:17px/1.85 Georgia,serif;color:#111a3a;background:#fff}header{padding:14px 18px;border-bottom:1px solid #e6e9f2;font:15px system-ui}a{color:#0a1a4d}main{max-width:660px;margin:auto;padding:22px 18px}img{width:140px;height:175px;object-fit:cover;border-radius:8px;float:left;margin:0 18px 10px 0}h1{font-size:1.5rem;line-height:1.3}footer{text-align:center;padding:24px;font:13px system-ui}</style>
 <header><a href="/">← NAHIMS National</a></header><main><h1>Welcome Address</h1><div id="b">Loading…</div></main><footer>© 2026 NAHIMS National · Built by THE HOG</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -6,4 +6,4 @@
 const sb=supabase.createClient("https://emqaheyrvfcmjenzhcyk.supabase.co","sb_publishable_EMD4UMaN2Nbx_-ZSh_x0ag_WU86yqq9"),esc=s=>String(s??"").replace(/[&<>"]/g,c=>"&#"+c.charCodeAt()+";");
 (async()=>{const r=await sb.from("site").select("*").in("id",["welcome","leaders"]),d=Object.fromEntries((r.data||[]).map(x=>[x.id,JSON.parse(x.v)])),l=(d.leaders||[])[0]||[];
 document.getElementById("b").innerHTML=`${l[3]?`<img src="${esc(l[3])}" alt="">`:""}<p style="white-space:pre-wrap;margin-top:0">${esc(d.welcome?.text||"The welcome address will appear here.")}</p><p><b>${esc(l[0]||"")}</b><br><small>National President, NAHIMS</small></p>`})();
-</script>
+</script></body></html>

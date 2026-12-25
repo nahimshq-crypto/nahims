@@ -1,3 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /builder.html
+Disallow: /officers.html
+Disallow: /progadmin.html
+Disallow: /vote.html
+Disallow: /zone.html
 Sitemap: https://nahims.ng/sitemap.xml

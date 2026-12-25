@@ -1,4 +1,4 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Programme admin</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Programme admin</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0a1a4d"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><style>.sr{position:absolute;left:-9999px}:focus-visible{outline:3px solid #c9a227;outline-offset:2px}</style></head><body><h1 class="sr">Programmes admin</h1>
 <style>body{margin:0;font:15px/1.6 system-ui;background:#f7f8fb;color:#111a3a}header{background:#0a1a4d;color:#fff;padding:14px 16px}main{max-width:760px;margin:auto;padding:12px}.c{background:#fff;border:1px solid #e6e9f2;border-radius:12px;padding:14px;margin:10px 0}input,select,textarea,button{box-sizing:border-box;width:100%;font:inherit;padding:10px;margin:4px 0;border:1px solid #ccd;border-radius:8px}button{background:#0a1a4d;color:#fff;border:0}button.alt{background:#fff;color:#0a1a4d;border:1px solid #0a1a4d}td{border-bottom:1px solid #eee;padding:4px;font-size:13px}</style>
 <header>Programme admin</header><main id="m">Loading…</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -21,4 +21,4 @@ if(a=="pd")await must(sb.from("registrations").update({paid:d.p!="true"}).eq("id
 if(a=="csv"){const k=["reg_id","name","phone","email","school","level","zone","emergency_name","emergency_phone","total","paid","created_at"],q=x=>'"'+String(x??"").replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"',s=[k,...RG.filter(x=>x.programme_id==d.i).map(x=>k.map(c=>x[c]))].map(r=>r.map(q).join(",")).join("\n"),a2=document.createElement("a");a2.href=URL.createObjectURL(new Blob(["\ufeff"+s],{type:"text/csv"}));a2.download="participants.csv";a2.click();return}
 await go()}catch(x){alert(x.message)}});
 go();
-</script>
+</script></body></html>

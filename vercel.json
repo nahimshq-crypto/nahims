@@ -1,1 +1,84 @@
-{"headers": [{"source": "/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=0, must-revalidate"}]}], "rewrites": [{"source": "/news/:id", "has": [{"type": "header", "key": "user-agent", "value": "(?i).*(whatsapp|facebookexternalhit|twitterbot|telegrambot|linkedinbot|slackbot|discordbot).*"}], "destination": "/api/news?id=:id"}, {"source": "/news/:id", "destination": "/news.html?id=:id"}, {"source": "/register/:slug", "destination": "/register.html?slug=:slug"}, {"source": "/programmes/:slug", "destination": "/register.html?slug=:slug"}], "functions": {"api/news.js": {"maxDuration": 10}}}
+{
+"headers": [
+{
+"source": "/(.*)",
+"headers": [
+{
+"key": "Cache-Control",
+"value": "public, max-age=0, must-revalidate"
+},
+{
+"key": "X-Content-Type-Options",
+"value": "nosniff"
+},
+{
+"key": "Referrer-Policy",
+"value": "strict-origin-when-cross-origin"
+},
+{
+"key": "X-Frame-Options",
+"value": "SAMEORIGIN"
+},
+{
+"key": "Permissions-Policy",
+"value": "camera=(self), microphone=(), geolocation=(), payment=()"
+},
+{
+"key": "Strict-Transport-Security",
+"value": "max-age=31536000; includeSubDomains"
+},
+{
+"key": "Content-Security-Policy-Report-Only",
+"value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://emqaheyrvfcmjenzhcyk.supabase.co wss://emqaheyrvfcmjenzhcyk.supabase.co; worker-src 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
+}
+]
+},
+{
+"source": "/assets/(.*)",
+"headers": [
+{
+"key": "Cache-Control",
+"value": "public, max-age=86400"
+}
+]
+}
+],
+"rewrites": [
+{
+"source": "/news/:id",
+"has": [
+{
+"type": "header",
+"key": "user-agent",
+"value": "(?i).*(whatsapp|facebookexternalhit|twitterbot|telegrambot|linkedinbot|slackbot|discordbot|googlebot|google-inspectiontool|bingbot|duckduckbot|yandex|baiduspider|applebot).*"
+}
+],
+"destination": "/api/news?id=:id"
+},
+{
+"source": "/news/:id",
+"destination": "/news.html?id=:id"
+},
+{
+"source": "/sitemap.xml",
+"destination": "/api/sitemap"
+},
+{
+"source": "/register/:slug",
+"destination": "/register.html?slug=:slug"
+},
+{
+"source": "/programmes/:slug",
+"destination": "/register.html?slug=:slug"
+}
+],
+"functions": {
+"api/news.js": {
+"maxDuration": 10
+},
+"api/constitution.js": {
+"maxDuration": 10,
+"includeFiles": "api/_private/**"
+}
+}
+}
